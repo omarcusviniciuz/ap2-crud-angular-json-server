@@ -1,5 +1,5 @@
 <app-navbar></app-navbar>
 <main class="page">
-    <app-produto-form (salvo)="lista.carregarProdutos()"></app-produto-form>
-    <app-produto-list #lista></app-produto-list>
+  <app-veiculo-form #formVeiculo (salvo)="lista.carregarVeiculos()"></app-veiculo-form>
+  <app-veiculo-list #lista (editarClick)="formVeiculo.carregarParaEdicao($event)"></app-veiculo-list>
 </main>

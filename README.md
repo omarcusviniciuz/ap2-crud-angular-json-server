@@ -1,59 +1,76 @@
-# AulaAngularn
+# AP2 - Aplicações Front-End
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.8.
+## Identificação
 
-## Development server
+Nome: Marcus Vinicius  
+Curso: Análise e Desenvolvimento de Sistemas  
+Disciplina: Aplicações Front-End  
+Instituição: ULBRA  
 
-To start a local development server, run:
+## Tema do projeto
 
-```bash
-ng serve
-```
+CRUD de Veículos com Angular e JSON Server.
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## Descrição
 
-## Code scaffolding
+Aplicação desenvolvida em Angular para cadastro, listagem, edição e exclusão de veículos (AutoManager), utilizando JSON Server como API simulada de banco de dados.
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+A interface foi projetada com foco em usabilidade (UX/UI premium) em CSS puro, contendo controle de fluxo reativo, tratamento de estados de carregamento (spinner), feedbacks visuais para listas vazias, formulários dinâmicos e de dupla finalidade (cadastro/edição inline) e validações completas dos campos obrigatórios.
 
-```bash
-ng generate component component-name
-```
+## Tecnologias utilizadas
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+- Angular (v21)
+- TypeScript
+- HTML5
+- CSS3 (Aesthetic Premium & Layout Responsivo)
+- JSON Server
+- Concurrently
+- Git e GitHub
 
-```bash
-ng generate --help
-```
+## Como executar o projeto
 
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+1. Clone o repositório:
 
 ```bash
-ng test
+git clone https://github.com/usuario/nome-do-repositorio.git
 ```
 
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
+2. Acesse a pasta do projeto:
 
 ```bash
-ng e2e
+cd nome-do-repositorio
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+3. Instale as dependências:
 
-## Additional Resources
+```bash
+npm install
+```
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+4. Execute o projeto completo (Angular + API do JSON Server simultaneamente):
+
+```bash
+npm run start:all
+```
+
+5. Acesse no navegador:
+
+```txt
+http://localhost:4200
+```
+
+*Nota: Caso prefira executar em terminais separados:*
+- *Para rodar apenas a API fake na porta 3000:* `npm run api`
+- *Para rodar apenas o servidor Angular:* `npm run start`
+
+## Link do vídeo demonstrativo
+
+[Insira aqui o link público do seu vídeo no YouTube, Google Drive ou OneDrive]
+
+## Funcionalidades
+
+- **Cadastro de Veículos**: Campos validados para Marca, Modelo, Ano, Preço, Cor e Status de Disponibilidade.
+- **Listagem de Veículos**: Tabela interativa com contador de registros, visualização clara dos dados e badges de disponibilidade coloridos.
+- **Edição Inline de Veículos**: Ao clicar em Editar, os dados são carregados de volta ao formulário principal com transição visual elegante, permitindo atualização e cancelamento das alterações de forma simplificada.
+- **Exclusão de Veículos**: Ação com confirmação de segurança nativa antes de deletar o item permanentemente do banco fake (`db.json`).
+- **Estados Dinâmicos**: Feedback animado de carregamento de dados e tratamento customizado caso não haja veículos cadastrados.

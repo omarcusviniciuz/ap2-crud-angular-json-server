@@ -1,0 +1,23 @@
+{
+  "veiculos": [
+    {
+      "id": "1",
+      "marca": "Toyota",
+      "modelo": "Corolla",
+      "ano": 2023,
+      "preco": 145000,
+      "cor": "Prata",
+      "disponivel": true
+    },
+    {
+      "id": "2",
+      "marca": "Honda",
+      "modelo": "Civic",
+      "ano": 2022,
+      "preco": 150000,
+      "cor": "Preto",
+      "disponivel": false
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}

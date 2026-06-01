@@ -1,15 +1,13 @@
-import { Component, signal } from '@angular/core';
+import { Component } from '@angular/core';
 import { Navbar } from './components/navbar/navbar';
-import { ProdutoList } from './components/produto-list/produto-list';
-import { ProdutoForm } from './components/produto-form/produto-form';
+import { VeiculoForm } from './components/veiculo-form/veiculo-form';
+import { VeiculoList } from './components/veiculo-list/veiculo-list';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [Navbar, ProdutoForm, ProdutoList],
+  imports: [Navbar, VeiculoForm, VeiculoList],
   templateUrl: './app.html',
   styleUrls: ['./app.css']
 })
-export class App {
-  nome = 'Lucas Fogaça'
-}
+export class App {}
