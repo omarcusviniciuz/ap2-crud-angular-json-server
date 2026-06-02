@@ -1,0 +1,105 @@
+<section class="card-form">
+  <h2>{{ title }}</h2>
+
+  <form class="form" (ngSubmit)="salvar()" #formVeiculo="ngForm">
+    <div class="form-group-grid">
+      <label class="form-label">
+        <span>Marca</span>
+        <input 
+          type="text" 
+          name="marca"
+          [(ngModel)]="veiculo.marca" 
+          required 
+          placeholder="Ex: Toyota"
+          class="form-input"
+        >
+      </label>
+
+      <label class="form-label">
+        <span>Modelo</span>
+        <input 
+          type="text" 
+          name="modelo"
+          [(ngModel)]="veiculo.modelo" 
+          required 
+          placeholder="Ex: Corolla"
+          class="form-input"
+        >
+      </label>
+    </div>
+
+    <div class="form-group-grid">
+      <label class="form-label">
+        <span>Ano</span>
+        <input 
+          type="number" 
+          name="ano"
+          [(ngModel)]="veiculo.ano" 
+          required 
+          min="1900"
+          placeholder="Ex: 2024"
+          class="form-input"
+        >
+      </label>
+
+      <label class="form-label">
+        <span>Preço (R$)</span>
+        <input 
+          type="number" 
+          name="preco"
+          [(ngModel)]="veiculo.preco" 
+          required 
+          min="0"
+          placeholder="Ex: 145000"
+          class="form-input"
+        >
+      </label>
+    </div>
+
+    <div class="form-group-grid alignment-items">
+      <label class="form-label">
+        <span>Cor</span>
+        <input 
+          type="text" 
+          name="cor"
+          [(ngModel)]="veiculo.cor" 
+          required 
+          placeholder="Ex: Prata"
+          class="form-input"
+        >
+      </label>
+
+      <label class="form-checkbox-label">
+        <input 
+          type="checkbox" 
+          name="disponivel"
+          [(ngModel)]="veiculo.disponivel" 
+          class="form-checkbox"
+        >
+        <span>Disponível para venda</span>
+      </label>
+    </div>
+
+    <div class="form-actions">
+      <button 
+        type="submit" 
+        [disabled]="formVeiculo.invalid" 
+        [class.btn-primary]="!modoEdicao"
+        [class.btn-success]="modoEdicao"
+        class="btn"
+      >
+        {{ modoEdicao ? 'Salvar Alterações' : 'Cadastrar Veículo' }}
+      </button>
+      
+      @if (modoEdicao) {
+        <button 
+          type="button" 
+          (click)="cancelarEdicao()" 
+          class="btn btn-secondary"
+        >
+          Cancelar
+        </button>
+      }
+    </div>
+  </form>
+</section>
