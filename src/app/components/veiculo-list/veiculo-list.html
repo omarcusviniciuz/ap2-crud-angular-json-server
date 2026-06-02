@@ -1,0 +1,70 @@
+<section class="card-list">
+  <div class="list-header">
+    <h2>Veículos Cadastrados</h2>
+    <span class="badge-count">{{ veiculos.length }} {{ veiculos.length === 1 ? 'veículo' : 'veículos' }}</span>
+  </div>
+
+  @if (carregando) {
+    <div class="loading-state">
+      <div class="spinner"></div>
+      <p>Carregando veículos...</p>
+    </div>
+  } @else if (veiculos.length === 0) {
+    <div class="empty-state">
+      <div class="empty-icon">🚗</div>
+      <p>Nenhum veículo cadastrado no momento.</p>
+    </div>
+  } @else {
+    <div class="table-responsive">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Marca</th>
+            <th>Modelo</th>
+            <th>Ano</th>
+            <th>Cor</th>
+            <th>Preço</th>
+            <th>Disponível</th>
+            <th class="text-right">Ações</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (veiculo of veiculos; track veiculo.id) {
+            <tr class="table-row">
+              <td class="font-bold">{{ veiculo.marca }}</td>
+              <td>{{ veiculo.modelo }}</td>
+              <td>{{ veiculo.ano }}</td>
+              <td><span class="color-badge">{{ veiculo.cor }}</span></td>
+              <td class="price-cell">R$ {{ veiculo.preco }}</td>
+              <td>
+                @if (veiculo.disponivel) {
+                  <span class="status-badge status-available">Sim</span>
+                } @else {
+                  <span class="status-badge status-unavailable">Não</span>
+                }
+              </td>
+              <td class="text-right actions-cell">
+                <button 
+                  type="button" 
+                  (click)="editar(veiculo)" 
+                  class="btn-action btn-edit"
+                  title="Editar Veículo"
+                >
+                  ✏️ Editar
+                </button>
+                <button 
+                  type="button" 
+                  (click)="excluir(veiculo)" 
+                  class="btn-action btn-delete"
+                  title="Excluir Veículo"
+                >
+                  🗑️ Excluir
+                </button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</section>
